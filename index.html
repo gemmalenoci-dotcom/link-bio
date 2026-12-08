@@ -194,6 +194,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
   <nav class="lista" aria-label="Tutti i link">
 
+    <a class="voce live" id="vLive16" href="https://club.unlikeacademy.it/c/dirette/editor-video-stratego-e2f5276a-fdee-4ac8-8f8b-c9af76ed758f?utm_source=link&amp;utm_medium=bio&amp;utm_campaign=live-16-12&amp;utm_content=link-live" data-utm="no" target="_blank" rel="noopener">
+      <span class="tess data" id="vLive16Data" aria-hidden="true"><span class="g">16</span><span class="m">DIC</span></span>
+      <span class="t"><span class="etic" id="vLive16Etic">Live gratuita</span><b>Editing video con Claude e Stratego</b><small id="vLive16Sotto">Mercoledì 16 dicembre alle 18:30 · iscriviti, è gratis</small></span>
+      <span class="ar">→</span>
+    </a>
+
     <a class="voce live" id="vLive" href="https://avvento.unlikeacademy.it/?utm_source=link&amp;utm_medium=bio&amp;utm_campaign=avvento-gemma" data-utm="no" target="_blank" rel="noopener">
       <span class="tess data" id="vLiveData" aria-hidden="true"><span class="g">24</span><span class="m">CASELLE</span></span>
       <span class="t"><span class="etic" id="vLiveEtic">Gratis</span><b id="vLiveTit">Calendario dell’avvento Unlike</b><small id="vLiveSotto">Una casella al giorno fino al 24 dicembre</small></span>
@@ -298,7 +304,25 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       a.href=u.toString();
     }catch(e){}
   });
-  // Calendario dell'avvento: primo link · sparisce il 25/12 alle 0:00 (orari italiani = UTC+1)
+  // Live gratuita del 16/12: primo link · «In diretta adesso» dalle 18:30 alle 19:30 italiane (UTC+1 = 17:30-18:30 UTC), poi sparisce
+  (function(){
+    var l=document.getElementById('vLive16');if(!l)return;
+    var t=Date.now();
+    if(t>=Date.UTC(2026,11,16,18,30)){l.remove();return}
+    if(t>=Date.UTC(2026,11,16,17,30)){
+      var d=document.getElementById('vLive16Data');
+      d.classList.add('ora');
+      d.innerHTML='<span class="g">LIVE</span><span class="m">ORA</span>';
+      document.getElementById('vLive16Etic').textContent='In diretta adesso';
+      document.getElementById('vLive16Sotto').textContent='Entra ora, è gratis';
+    }
+    try{
+      var u=new URL(l.href);
+      u.searchParams.set('utm_source',s);
+      l.href=u.toString();
+    }catch(e){}
+  })();
+  // Calendario dell'avvento: secondo link · sparisce il 25/12 alle 0:00 (orari italiani = UTC+1)
   (function(){
     var l=document.getElementById('vLive');if(!l)return;
     if(Date.now()>=Date.UTC(2026,11,24,23,0)){l.remove();return}
